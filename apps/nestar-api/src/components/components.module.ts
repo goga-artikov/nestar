@@ -11,9 +11,9 @@ import { BoardArticleModule } from './board-article/board-article.module';
 @Module({
 	imports: [
 		MemberModule,
+		AuthModule,
 		PropertyModule,
 		BoardArticleModule,
-		AuthModule,
 		CommentModule,
 		LikeModule,
 		ViewModule,

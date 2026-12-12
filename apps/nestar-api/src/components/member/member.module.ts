@@ -9,6 +9,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 
 @Module({
 	imports: [MongooseModule.forFeature([{ name: 'Member', schema: MemberSchema }]), AuthModule],
+	// providers'ga AuthGuard va RolesGuard qo'shildi → Nest ularni yaratib, AuthService'ni inject qiladi
 	providers: [MemberResolver, MemberService, AuthGuard, RolesGuard],
 })
 export class MemberModule {}

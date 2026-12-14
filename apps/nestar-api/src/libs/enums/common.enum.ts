@@ -21,8 +21,10 @@ export enum Message {
 	SELF_SUBSCRIPTION_DENIED = 'Self subscription is denied!',
 }
 
+// Direction — sort yo'nalishi: ASC = 1 (o'sish), DESC = -1 (kamayish). Mongo sort shu raqamlar bilan ishlaydi
 export enum Direction {
 	ASC = 1,
 	DESC = -1,
 }
+// registerEnumType funksiyasi — enum'ni GraphQL'ga tanitadi (aks holda input'da ishlatib bo'lmaydi)
 registerEnumType(Direction, { name: 'Direction' });

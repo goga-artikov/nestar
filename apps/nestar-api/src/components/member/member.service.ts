@@ -53,6 +53,7 @@ export class MemberService {
 		return response;
 	}
 
+	// updateMember — faqat o'zini: ID tokendan (memberId), faqat ACTIVE; new: true → yangilangan holat qaytadi
 	public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Member> {
 		const result: Member = await this.memberModel
 			.findOneAndUpdate(
@@ -70,20 +71,26 @@ export class MemberService {
 		return result;
 	}
 
+	// getMember metodi, argumentlari: memberId — kim ko'ryapti (tokendan, null bo'lishi mumkin), targetId — kimni ko'ryapti
 	public async getMember(memberId: ObjectId, targetId: ObjectId): Promise<Member> {
 		const search: T = {
 			_id: targetId,
 			memberStatus: {
+				// $in — ACTIVE yoki BLOCK bo'lsa topiladi, DELETE ko'rinmaydi
 				$in: [MemberStatus.ACTIVE, MemberStatus.BLOCK],
 			},
 		};
+		// lean() — oddiy JS obyekt qaytaradi (yengil, keyin memberViews++ qilish mumkin)
 		const targetMember = await this.memberModel.findOne(search).lean().exec();
 		if (!targetMember) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
+		// Ko'rayotgan odam login bo'lgan bo'lsagina view yoziladi
 		if (memberId) {
 			const viewInput = { memberId: memberId, viewRefId: targetId, viewGroup: ViewGroup.MEMBER };
+			// viewService'ning recordView metodi: avval ko'rmagan bo'lsa yangi view, ko'rgan bo'lsa null
 			const newView = await this.viewService.recordView(viewInput);
 			if (newView) {
+				// $inc — bazadagi memberViews'ni 1 ga oshiradi; ++ — javobdagi sonni ham oshiradi
 				await this.memberModel.findOneAndUpdate(search, { $inc: { memberViews: 1 } }, { new: true }).exec();
 				targetMember.memberViews++;
 			}
@@ -92,15 +99,23 @@ export class MemberService {
 		return targetMember;
 	}
 
+	// getAgents metodi, argumentlari: memberId (ko'rayotgan), input: AgentsInquiry; qaytaradi — Members
 	public async getAgents(memberId: ObjectId, input: AgentsInquiry): Promise<Members> {
 		const { text } = input.search;
+		// match — filtr: doim faqat AGENT va ACTIVE
 		const match: T = { memberType: MemberType.AGENT, memberStatus: MemberStatus.ACTIVE };
+		// sort — [kalit]: yo'nalish. sort berilmasa createdAt, direction berilmasa DESC (-1)
+		// ?? — chap tomon null/undefined bo'lsa o'ng tomonni oladi
 		const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
 
+		// text bo'lsa — $regex + 'i': nick ichida shu so'z bormi, katta-kichik harfga qaramay
 		if (text) match.memberNick = { $regex: new RegExp(text, 'i') };
 		console.log('match:', match);
 
 		const result = await this.memberModel
+			// memberModel'ning aggregate metodi — konveyer: $match (filtr) → $sort (tartib) → $facet (ikki natija)
+			// list: $skip = (page - 1) * limit (oldingi sahifalarni tashlab o'tish), $limit = nechta olish
+			// metaCounter: $count — jami soni
 			.aggregate([
 				{ $match: match },
 				{ $sort: sort },
@@ -112,11 +127,13 @@ export class MemberService {
 				},
 			])
 			.exec();
+		// aggregate massiv qaytaradi: bo'sh bo'lsa — NO_DATA_FOUND, aks holda birinchi element (list + metaCounter)
 		if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		return result[0];
 	}
 
+	// getAllMembersByAdmin — admin uchun: match bo'sh boshlanadi (hamma), search'dagi shartlar bo'lsa qo'shiladi
 	public async getAllMembersByAdmin(input: MembersInquiry): Promise<Members> {
 		const { memberStatus, memberType, text } = input.search;
 		const match: T = {};
@@ -144,6 +161,7 @@ export class MemberService {
 		return result[0];
 	}
 
+	// updateMemberByAdmin — ID input'dan olinadi → admin istalgan member'ni o'zgartira oladi (masalan BLOCK)
 	public async updateMemberByAdmin(input: MemberUpdate): Promise<Member> {
 		const result: Member = await this.memberModel.findOneAndUpdate({ _id: input._id }, input, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);

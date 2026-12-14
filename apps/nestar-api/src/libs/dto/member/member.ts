@@ -83,12 +83,14 @@ export class Member {
 }
 
 @ObjectType()
+// TotalCounter — $count natijasi: jami nechta topilgani (total)
 export class TotalCounter {
 	@Field(() => Int, { nullable: true })
 	total: number;
 }
 
 @ObjectType()
+// Members — ro'yxat javobi: list (shu sahifadagi member'lar) + metaCounter (jami soni)
 export class Members {
 	@Field(() => [Member])
 	list: Member[];

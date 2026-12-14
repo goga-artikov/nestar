@@ -14,6 +14,8 @@ Har bir fayl — bitta dars kuni. Ichida: qaysi commit'lar, nima qilindi, mantiq
 | 7 | [07-guard-auth-roles.md](07-guard-auth-roles.md) | 10-dekabr | Authentication va Authorization: guard'lar, @Roles, @AuthMember |
 | 8 | [08-updateMember-getMember-view.md](08-updateMember-getMember-view.md) | 12-dekabr | updateMember, getMember, View (ko'rishlar soni) |
 | 9 | [09-getAgents-admin-apilar.md](09-getAgents-admin-apilar.md) | 13-dekabr | getAgents, getAllMembersByAdmin, updateMemberByAdmin, aggregation, sahifalash |
+| 10 | [10-image-uploader.md](10-image-uploader.md) | 14-dekabr | imageUploader, imagesUploader, graphql-upload, stream |
+| 11 | [11-property-createProperty.md](11-property-createProperty.md) | 14-dekabr | Property moduli, createProperty, memberStatsEditor ($inc) |
 
 ---
 

@@ -8,7 +8,7 @@ import { MemberStatus, MemberType } from '../../libs/enums/member.enum';
 import { AuthService } from '../auth/auth.service';
 import { MemberUpdate } from '../../libs/dto/member/member.update';
 import { ObjectId } from 'mongoose';
-import { T } from '../../libs/types/common';
+import { StatisticModifier, T } from '../../libs/types/common';
 import { ViewService } from '../view/view.service';
 import { ViewGroup } from '../../libs/enums/view.enum';
 
@@ -164,6 +164,23 @@ export class MemberService {
 	// updateMemberByAdmin — ID input'dan olinadi → admin istalgan member'ni o'zgartira oladi (masalan BLOCK)
 	public async updateMemberByAdmin(input: MemberUpdate): Promise<Member> {
 		const result: Member = await this.memberModel.findOneAndUpdate({ _id: input._id }, input, { new: true }).exec();
+		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
+
+		return result;
+	}
+
+	// memberStatsEditor metodi, argumenti — input (StatisticModifier); qaytaradi — yangilangan Member
+	public async memberStatsEditor(input: StatisticModifier): Promise<Member> {
+		// destructuring — input'dan _id, targetKey, modifier ajratib olinadi
+		const { _id, targetKey, modifier } = input;
+		// memberModel'ning findOneAndUpdate metodi, argumentlari:
+		// 1) { _id: _id } — qaysi document
+		// 2) { $inc: { [targetKey]: modifier } } — $inc maydonni modifier qadar oshiradi;
+		//    [targetKey] — computed key: maydon nomi o'zgaruvchidan olinadi
+		// 3) { new: true } — yangilangan holatni qaytaradi
+		const result = await this.memberModel
+			.findOneAndUpdate({ _id: _id }, { $inc: { [targetKey]: modifier } }, { new: true })
+			.exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 
 		return result;

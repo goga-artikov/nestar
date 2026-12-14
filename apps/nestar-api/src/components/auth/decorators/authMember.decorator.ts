@@ -11,7 +11,7 @@ export const AuthMember = createParamDecorator((data: string, context: Execution
 			// member obyektiga authorization (token) maydonini qo'shamiz
 			request.body.authMember.authorization = request.headers?.authorization;
 		}
-	// Aks holda: context'ning switchToHttp metodi → getRequest metodi (REST uchun)
+		// Aks holda: context'ning switchToHttp metodi → getRequest metodi (REST uchun)
 	} else request = context.switchToHttp().getRequest();
 
 	const member = request.body.authMember;
@@ -20,3 +20,5 @@ export const AuthMember = createParamDecorator((data: string, context: Execution
 	if (member) return data ? member?.[data] : member;
 	else return null;
 });
+
+//Umumiy mantiq: guard token'ni tekshirib, member'ni request.body.authMember ga qo'yadi, @AuthMember esa o'sha member'ni (yoki uning bitta maydonini) resolver argumentiga uzatadi.

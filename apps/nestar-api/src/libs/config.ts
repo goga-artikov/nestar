@@ -1,8 +1,17 @@
 import { ObjectId } from 'bson';
 
-// Sort uchun ruxsat etilgan maydonlar ro'yxati — DTO'dagi @IsIn shu ro'yxat bilan tekshiradi
 export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews', 'memberRank'];
 export const availableMemberSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews'];
+
+export const availableOptions = ['propertyBarter', 'propertyRent'];
+export const availablePropertySorts = [
+	'createdAt',
+	'updatedAt',
+	'propertyLikes',
+	'propertyViews',
+	'propertyRank',
+	'propertyPrice',
+];
 
 // IMAGE CONFIGURATION (config.js)
 import { v4 as uuidv4 } from 'uuid';
@@ -14,8 +23,15 @@ export const getSerialForImage = (filename: string) => {
 	return uuidv4() + ext;
 };
 
-// shapeIntoMongoObjectId — arrow function, argumenti — target: any
-// ternary: string bo'lsa — new ObjectId(target), aks holda — target'ning o'zi
 export const shapeIntoMongoObjectId = (target: any) => {
 	return typeof target === 'string' ? new ObjectId(target) : target;
+};
+
+export const lookupMember = {
+	$lookup: {
+		from: 'members',
+		localField: 'memberId',
+		foreignField: '_id',
+		as: 'memberData',
+	},
 };

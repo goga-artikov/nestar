@@ -50,30 +50,25 @@ export class MemberResolver {
 
 	@UseGuards(AuthGuard)
 	@Mutation(() => Member)
-	// updateMember: @Args('input') — klient yuborgan MemberUpdate, @AuthMember('_id') — token egasi
 	public async updateMember(
 		@Args('input') input: MemberUpdate,
 		@AuthMember('_id') memberId: ObjectId,
 	): Promise<Member> {
 		console.log('Mutation: updateMember');
-		// Klient yuborgan _id tashlanadi → boshqa odamning profilini o'zgartira olmaydi
 		delete input._id;
 		return this.memberService.updateMember(memberId, input);
 	}
 
-	// WithoutGuard — login bo'lmasa ham ko'ra oladi; login bo'lsa memberId keladi (view uchun)
 	@UseGuards(WithoutGuard)
 	@Query(() => Member)
 	public async getMember(@Args('memberId') input: string, @AuthMember('_id') memberId: ObjectId): Promise<Member> {
 		console.log('Query: getMember');
-		// shapeIntoMongoObjectId funksiyasi — string ID'ni ObjectId'ga aylantiradi
 		const targetId = shapeIntoMongoObjectId(input);
 		return this.memberService.getMember(memberId, targetId);
 	}
 
 	@UseGuards(WithoutGuard)
 	@Query(() => Members)
-	// getAgents — hamma uchun (WithoutGuard); qaytaradi — Members (list + metaCounter)
 	public async getAgents(@Args('input') input: AgentsInquiry, @AuthMember('_id') memberId: ObjectId): Promise<Members> {
 		console.log('Query: getAgents');
 		return this.memberService.getAgents(memberId, input);
@@ -81,7 +76,6 @@ export class MemberResolver {
 
 	/** ADMIN **/
 
-	// Faqat ADMIN; @Query — chunki ma'lumot o'qiydi (oldin @Mutation edi)
 	@Roles(MemberType.ADMIN)
 	@UseGuards(RolesGuard)
 	@Query(() => Members)
@@ -90,7 +84,6 @@ export class MemberResolver {
 		return this.memberService.getAllMembersByAdmin(input);
 	}
 
-	// Faqat ADMIN; MemberUpdate'dagi _id o'chirilmaydi — qaysi member'ni o'zgartirishni admin tanlaydi
 	@Roles(MemberType.ADMIN)
 	@UseGuards(RolesGuard)
 	@Mutation(() => Member)

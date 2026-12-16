@@ -5,7 +5,6 @@ import { AuthService } from '../auth.service';
 export class WithoutGuard implements CanActivate {
 	constructor(private authService: AuthService) {}
 
-	// canActivate — har doim true qaytaradi; faqat member'ni aniqlashga urinadi
 	async canActivate(context: ExecutionContext | any): Promise<boolean> {
 		console.info('--- @guard() Authentication [WithoutGuard] ---');
 
@@ -14,7 +13,6 @@ export class WithoutGuard implements CanActivate {
 				bearerToken = request.headers.authorization;
 
 			if (bearerToken) {
-				// try ichida: verifyToken muvaffaqiyatli bo'lsa — member; xato bo'lsa catch'da null
 				try {
 					const token = bearerToken.split(' ')[1],
 						authMember = await this.authService.verifyToken(token);
@@ -22,10 +20,8 @@ export class WithoutGuard implements CanActivate {
 				} catch (err) {
 					request.body.authMember = null;
 				}
-			// Token yo'q — authMember null (mehmon)
 			} else request.body.authMember = null;
 
-			// ?. — null bo'lsa xato bermaydi, ?? — null/undefined bo'lsa 'none'
 			console.log('memberNick[without] =>', request.body.authMember?.memberNick ?? 'none');
 			return true;
 		}

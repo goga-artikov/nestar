@@ -43,7 +43,6 @@ export class LoginInput {
 }
 
 @InputType()
-// AISearch (Agents Inquiry Search) — getAgents qidiruvi: faqat nick matni (ixtiyoriy)
 class AISearch {
 	@IsOptional()
 	@Field(() => String, { nullable: true })
@@ -51,10 +50,8 @@ class AISearch {
 }
 
 @InputType()
-// AgentsInquiry — getAgents input'i: page, limit, sort, direction, search
 export class AgentsInquiry {
 	@IsNotEmpty()
-	// Min(1) — page va limit kamida 1 bo'lishi shart; Int — GraphQL butun son turi
 	@Min(1)
 	@Field(() => Int)
 	page: number;
@@ -65,7 +62,6 @@ export class AgentsInquiry {
 	limit: number;
 
 	@IsOptional()
-	// IsIn decorator, argumenti — ruxsat etilgan ro'yxat: boshqa maydon yuborilsa validatsiya xatosi
 	@IsIn(availableAgentSorts)
 	@Field(() => String, { nullable: true })
 	sort?: string;
@@ -80,7 +76,6 @@ export class AgentsInquiry {
 }
 
 @InputType()
-// MISearch (Members Inquiry Search) — admin qidiruvi: status, tur, nick (hammasi ixtiyoriy)
 class MISearch {
 	@IsOptional()
 	@Field(() => MemberStatus, { nullable: true })
@@ -96,7 +91,6 @@ class MISearch {
 }
 
 @InputType()
-// MembersInquiry — getAllMembersByAdmin input'i (AgentsInquiry bilan bir xil qolip)
 export class MembersInquiry {
 	@IsNotEmpty()
 	@Min(1)

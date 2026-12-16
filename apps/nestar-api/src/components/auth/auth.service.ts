@@ -28,11 +28,8 @@ export class AuthService {
 		return await this.jwtService.signAsync(payload);
 	}
 
-	// verifyToken metodi, argumenti — token: string, qaytaradi — Promise<Member>
 	public async verifyToken(token: string): Promise<Member> {
-		// jwtService'ning verifyAsync metodi, argumenti — token: imzo va muddatni tekshirib, payload'ni qaytaradi
 		const member = await this.jwtService.verifyAsync(token);
-		// shapeIntoMongoObjectId — standalone funksiya, argumenti — member._id (string → ObjectId)
 		member._id = shapeIntoMongoObjectId(member._id);
 		return member;
 	}

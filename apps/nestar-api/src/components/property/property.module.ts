@@ -15,5 +15,6 @@ import { MemberModule } from '../member/member.module';
 		MemberModule,
 	],
 	providers: [PropertyResolver, PropertyService],
+	exports: [PropertyService], // CommentService propertyComments hisoblagichi uchun PropertyService'ni ishlatadi
 })
 export class PropertyModule {}

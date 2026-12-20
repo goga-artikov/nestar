@@ -25,7 +25,8 @@ export class BoardArticleService {
 	) {}
 
 	public async createBoardArticle(memberId: ObjectId, input: BoardArticleInput): Promise<BoardArticle> {
-		input.memberId = memberId; // muallifni tokendagi memberId bilan bog'laymiz (DTO'da @Field yo'q)
+		input.memberId = memberId; // muallif (DTO'da @Field yo'q — frontend yubora olmaydi)
+		// createdan oldin muallifni inputning ichiga qo'shib qo'yamiz.
 		try {
 			const result = await this.boardArticleModel.create(input); // bazaga yangi maqola
 			// muallifning maqolalar soni +1
@@ -55,7 +56,6 @@ export class BoardArticleService {
 
 		// login qilgan bo'lsa — ko'rishni yozamiz
 		if (memberId) {
-			// viewGroup: ARTICLE — property'da PROPERTY edi
 			const viewInput = { memberId: memberId, viewRefId: articleId, viewGroup: ViewGroup.ARTICLE };
 			const newView = await this.viewService.recordView(viewInput); // oldin ko'rmagan bo'lsa yangi View, aks holda null
 			if (newView) {

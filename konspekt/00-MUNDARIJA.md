@@ -16,6 +16,10 @@ Har bir fayl — bitta dars kuni. Ichida: qaysi commit'lar, nima qilindi, mantiq
 | 9 | [09-getAgents-admin-apilar.md](09-getAgents-admin-apilar.md) | 13-dekabr | getAgents, getAllMembersByAdmin, updateMemberByAdmin, aggregation, sahifalash |
 | 10 | [10-image-uploader.md](10-image-uploader.md) | 14-dekabr | imageUploader, imagesUploader, graphql-upload, stream |
 | 11 | [11-property-createProperty.md](11-property-createProperty.md) | 14-dekabr | Property moduli, createProperty, memberStatsEditor ($inc) |
+| 12 | [12-getProperty-updateProperty-getProperties-getAgentProperties.md](12-getProperty-updateProperty-getProperties-getAgentProperties.md) | 16-dekabr | getProperty, updateProperty, getProperties, getAgentProperties, shapeMatchQuery, soft delete |
+| 13 | [13-admin-property-apilar.md](13-admin-property-apilar.md) | 16-dekabr | getAllPropertiesByAdmin, updatePropertyByAdmin, removePropertyByAdmin, uy hayot sikli |
+| 14 | [14-board-article-apilar.md](14-board-article-apilar.md) | 18-dekabr | Board Article: 4 ta foydalanuvchi + 3 ta admin API, memberArticles, articleViews |
+| 15 | [15-comment-apilar.md](15-comment-apilar.md) | 19-dekabr | Comment: create/update/getComments, removeCommentByAdmin, switch, hisoblagich tuzatishi |
 
 ---
 

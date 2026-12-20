@@ -37,3 +37,23 @@ export const lookupMember = {
 		as: 'memberData',
 	},
 };
+
+// following ro'yxati uchun: followingId → members (men kuzatayotgan odam)
+export const lookupFollowingData = {
+	$lookup: {
+		from: 'members',
+		localField: 'followingId',
+		foreignField: '_id',
+		as: 'followingData',
+	},
+};
+
+// followers ro'yxati uchun: followerId → members (meni kuzatayotgan odam)
+export const lookupFollowerData = {
+	$lookup: {
+		from: 'members',
+		localField: 'followerId',
+		foreignField: '_id',
+		as: 'followerData',
+	},
+};

@@ -2,17 +2,19 @@ import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsNotEmpty, IsOptional, Min } from 'class-validator';
 import { ObjectId } from 'mongoose';
 
+// Ro'yxat so'rash uchun qidiruv. Ikkalasi ham ixtiyoriy, lekin bittasi albatta kerak:
 @InputType()
 class FollowSearch {
 	@IsOptional()
 	@Field(() => String, { nullable: true })
-	followingId?: ObjectId; // getMemberFollowers uchun: KIMNING kuzatuvchilari
+	followingId?: ObjectId; // getMemberFollowers uchun: "Martinni KIMLAR kuzatyapti?" → Martin id
 
 	@IsOptional()
 	@Field(() => String, { nullable: true })
-	followerId?: ObjectId; // getMemberFollowings uchun: KIM kuzatayotganlar ro'yxati
+	followerId?: ObjectId; // getMemberFollowings uchun: "Goga KIMLARNI kuzatyapti?" → Goga id
 }
 
+// page / limit — sahifalash (property va maqoladagidek)
 @InputType()
 export class FollowInquiry {
 	@IsNotEmpty()

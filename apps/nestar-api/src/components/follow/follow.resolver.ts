@@ -9,23 +9,25 @@ import { WithoutGuard } from '../auth/guards/without.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
 import { shapeIntoMongoObjectId } from '../../libs/config';
 
+// Misollarda: Goga (men, login qilgan) va Martin (boshqa odam)
 @Resolver()
 export class FollowResolver {
 	constructor(private readonly followService: FollowService) {}
 
-	// kuzatishni boshlash — login qilgan member
+	// "Follow" tugmasi: Goga Martinga obuna bo'ladi
+	// AuthGuard — kim obuna bo'layotganini bilish uchun login shart
 	@UseGuards(AuthGuard)
 	@Mutation(() => Follower)
 	public async subscribe(
-		@Args('input') input: string, // KIMNI kuzatmoqchi (followingId)
-		@AuthMember('_id') memberId: ObjectId, // KIM kuzatyapti (followerId) — tokendan
+		@Args('input') input: string, // Martinning id si (KIMGA obuna)
+		@AuthMember('_id') memberId: ObjectId, // Goganing id si (KIM obuna) — tokendan
 	): Promise<Follower> {
 		console.log('Mutation: subscribe');
-		const followingId = shapeIntoMongoObjectId(input);
+		const followingId = shapeIntoMongoObjectId(input); // string → ObjectId
 		return await this.followService.subscribe(memberId, followingId);
 	}
 
-	// kuzatishni to'xtatish
+	// "Unfollow" tugmasi: Goga Martindan obunani bekor qiladi
 	@UseGuards(AuthGuard)
 	@Mutation(() => Follower)
 	public async unsubscribe(
@@ -37,7 +39,8 @@ export class FollowResolver {
 		return await this.followService.unsubscribe(memberId, followingId);
 	}
 
-	// X kimlarni kuzatyapti? — search.followerId = X
+	// "Goga KIMLARNI kuzatyapti?" ro'yxati — profil sahifasidagi "Following" bo'limi
+	// WithoutGuard — hamma ko'ra oladi (login ixtiyoriy)
 	@UseGuards(WithoutGuard)
 	@Query(() => Followings)
 	public async getMemberFollowings(
@@ -46,11 +49,11 @@ export class FollowResolver {
 	): Promise<Followings> {
 		console.log('Query: getMemberFollowings');
 		const { followerId } = input.search;
-		input.search.followerId = shapeIntoMongoObjectId(followerId); // aggregation uchun string → ObjectId
+		input.search.followerId = shapeIntoMongoObjectId(followerId); // aggregation string'ni tanimaydi → ObjectId
 		return await this.followService.getMemberFollowings(memberId, input);
 	}
 
-	// X ni kimlar kuzatyapti? — search.followingId = X
+	// "Martinni KIMLAR kuzatyapti?" ro'yxati — profil sahifasidagi "Followers" bo'limi
 	@UseGuards(WithoutGuard)
 	@Query(() => Followers)
 	public async getMemberFollowers(

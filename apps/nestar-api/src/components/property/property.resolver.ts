@@ -79,7 +79,9 @@ export class PropertyResolver {
 		return await this.propertyService.getAgentProperties(memberId, input);
 	}
 
-	// like / unlike (toggle) — login qilgan har qanday member
+	// LIKE / UNLIKE — bitta API ikkala ishni qiladi (toggle):
+	// 1-marta chaqirilsa like qo'yadi, 2-marta chaqirilsa olib tashlaydi.
+	// AuthGuard: faqat login qilganlar (kim bosganini bilishimiz kerak)
 	@UseGuards(AuthGuard)
 	@Mutation(() => Property)
 	public async likeTargetProperty(

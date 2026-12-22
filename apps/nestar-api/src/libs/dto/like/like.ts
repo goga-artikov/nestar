@@ -2,7 +2,10 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { ObjectId } from 'mongoose';
 import { LikeGroup } from '../../enums/like.enum';
 
-// "Men shu narsaga like bosganmanmi?" — javob sifatida qaytadi (frontend yurakchani qizil qiladi)
+// MeLiked = "MEN shu narsaga like bosganmanmi?" degan savolga javob.
+// Frontend shunga qarab yurakchani QIZIL (bosilgan) yoki BO'SH qilib chizadi.
+// Bosgan bo'lsa → [{ memberId, likeRefId, myFavorite: true }]
+// Bosmagan bo'lsa → []  (bo'sh massiv)
 @ObjectType()
 export class MeLiked {
 	@Field(() => String)
@@ -12,9 +15,10 @@ export class MeLiked {
 	likeRefId: ObjectId;
 
 	@Field(() => Boolean)
-	myFavorite: boolean;
+	myFavorite: boolean; // true = yurakcha qizil
 }
 
+// Like — bazadagi like hujjatining GraphQL shakli
 @ObjectType()
 export class Like {
 	@Field(() => String)

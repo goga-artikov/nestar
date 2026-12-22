@@ -9,8 +9,8 @@ import { MemberModule } from '../member/member.module';
 @Module({
 	imports: [
 		MongooseModule.forFeature([{ name: 'Follow', schema: FollowSchema }]),
-		AuthModule, // guard'lar uchun
-		MemberModule, // getMember (target bormi?) + memberStatsEditor (memberFollowers / memberFollowings)
+		AuthModule, // guard'lar ishlashi uchun
+		MemberModule, // MemberService kerak: odam bormi tekshirish + obunachilar sonini o'zgartirish
 	],
 	providers: [FollowResolver, FollowService],
 	exports: [FollowService],

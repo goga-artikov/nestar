@@ -38,7 +38,8 @@ export const lookupMember = {
 	},
 };
 
-// following ro'yxati uchun: followingId → members (men kuzatayotgan odam)
+// getMemberFollowings uchun: follow hujjatidagi followingId bo'yicha members'dan
+// kuzatilayotgan odamning profilini topib, followingData ga qo'yadi
 export const lookupFollowingData = {
 	$lookup: {
 		from: 'members',
@@ -48,7 +49,7 @@ export const lookupFollowingData = {
 	},
 };
 
-// followers ro'yxati uchun: followerId → members (meni kuzatayotgan odam)
+// getMemberFollowers uchun: followerId bo'yicha obunachining profilini topib, followerData ga qo'yadi
 export const lookupFollowerData = {
 	$lookup: {
 		from: 'members',

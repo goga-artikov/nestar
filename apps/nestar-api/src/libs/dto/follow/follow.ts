@@ -3,7 +3,9 @@ import { ObjectId } from 'mongoose';
 import { Member, TotalCounter } from '../member/member';
 import { MeLiked } from '../like/like';
 
-// "Men shu memberni kuzatyapmanmi?" — getMember javobida qaytadi (frontend "Follow / Following" tugmasi)
+// MeFollowed = "MEN shu odamni kuzatyapmanmi?" degan savolga javob.
+// Frontend shunga qarab tugmani "Follow" yoki "Following" qilib ko'rsatadi.
+// Kuzatayotgan bo'lsa → [{ followingId, followerId, myFollowing: true }], aks holda → []
 @ObjectType()
 export class MeFollowed {
 	@Field(() => String)
@@ -16,7 +18,8 @@ export class MeFollowed {
 	myFollowing: boolean;
 }
 
-// Follow hujjati — followers ro'yxatidagi bitta element (followerData bilan)
+// Follower — "obunachilar" ro'yxatidagi bitta qator.
+// followerData ichida o'sha obunachining ma'lumoti (ismi, rasmi ...) keladi.
 @ObjectType()
 export class Follower {
 	@Field(() => String)
@@ -43,10 +46,11 @@ export class Follower {
 	meFollowed?: MeFollowed[];
 
 	@Field(() => Member, { nullable: true })
-	followerData?: Member;
+	followerData?: Member; // obunachining profili
 }
 
-// Follow hujjati — followings ro'yxatidagi bitta element (followingData bilan)
+// Following — "kuzatayotganlarim" ro'yxatidagi bitta qator.
+// followingData ichida kuzatilayotgan odamning ma'lumoti keladi.
 @ObjectType()
 export class Following {
 	@Field(() => String)
@@ -73,9 +77,10 @@ export class Following {
 	meFollowed?: MeFollowed[];
 
 	@Field(() => Member, { nullable: true })
-	followingData?: Member;
+	followingData?: Member; // kuzatilayotgan odamning profili
 }
 
+// ro'yxat javoblari: list (sahifadagi qatorlar) + metaCounter (jami soni)
 @ObjectType()
 export class Followings {
 	@Field(() => [Following])

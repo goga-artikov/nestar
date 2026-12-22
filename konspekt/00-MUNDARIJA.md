@@ -20,6 +20,8 @@ Har bir fayl — bitta dars kuni. Ichida: qaysi commit'lar, nima qilindi, mantiq
 | 13 | [13-admin-property-apilar.md](13-admin-property-apilar.md) | 16-dekabr | getAllPropertiesByAdmin, updatePropertyByAdmin, removePropertyByAdmin, uy hayot sikli |
 | 14 | [14-board-article-apilar.md](14-board-article-apilar.md) | 18-dekabr | Board Article: 4 ta foydalanuvchi + 3 ta admin API, memberArticles, articleViews |
 | 15 | [15-comment-apilar.md](15-comment-apilar.md) | 19-dekabr | Comment: create/update/getComments, removeCommentByAdmin, switch, hisoblagich tuzatishi |
+| 16 | [16-like-apilar.md](16-like-apilar.md) | 21-dekabr | Like: likeTargetMember/Property/BoardArticle, toggleLike, meLiked |
+| 17 | [17-follow-apilar.md](17-follow-apilar.md) | 21-dekabr | Follow: subscribe, unsubscribe, followings/followers ro'yxati, meFollowed, circular dependency |
 
 ---
 

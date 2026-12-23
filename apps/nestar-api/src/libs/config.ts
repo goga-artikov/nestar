@@ -146,3 +146,24 @@ export const lookupFollowerData = {
 		as: 'followerData',
 	},
 };
+
+// getFavorites uchun: uy allaqachon favoriteProperty ichida turibdi,
+// shuning uchun egasining id'sini ham, natijani ham NUQTA orqali o'sha uyning ichidan olamiz/qo'yamiz
+export const lookupFavorite = {
+	$lookup: {
+		from: 'members',
+		localField: 'favoriteProperty.memberId', // uyning egasi (agent)
+		foreignField: '_id',
+		as: 'favoriteProperty.memberData', // agent profili uyning ICHIGA qo'yiladi
+	},
+};
+
+// getVisited uchun: xuddi shunday, faqat uy visitedProperty ichida
+export const lookupVisited = {
+	$lookup: {
+		from: 'members',
+		localField: 'visitedProperty.memberId',
+		foreignField: '_id',
+		as: 'visitedProperty.memberData',
+	},
+};

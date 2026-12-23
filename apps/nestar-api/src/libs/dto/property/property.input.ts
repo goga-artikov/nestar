@@ -235,3 +235,18 @@ export class AllPropertiesInquiry {
 	@Field(() => ALPISearch)
 	search: ALPISearch;
 }
+
+// ORDINARY INQUIRY — "oddiy so'rov": faqat sahifalash (page, limit).
+// search va sort yo'q: getFavorites / getVisited'da kimning ro'yxati ekani tokendan ma'lum
+@InputType()
+export class OrdinaryInquiry {
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	page: number;
+
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	limit: number;
+}

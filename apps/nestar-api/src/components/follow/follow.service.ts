@@ -5,7 +5,12 @@ import { Follower, Followers, Following, Followings } from '../../libs/dto/follo
 import { FollowInquiry } from '../../libs/dto/follow/follow.input';
 import { Direction, Message } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
-import { lookupFollowerData, lookupFollowingData } from '../../libs/config';
+import {
+	lookupAuthMemberFollowed,
+	lookupAuthMemberLiked,
+	lookupFollowerData,
+	lookupFollowingData,
+} from '../../libs/config';
 import { MemberService } from '../member/member.service';
 
 // IKKI SO'ZNI ESLAB QOL (misol: Goga Martinni kuzatadi):
@@ -77,8 +82,10 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							// meLiked
-							// meFollowed
+							// ro'yxatdagi odam = kuzatilayotgan → uning id'si followingId maydonida
+							lookupAuthMemberLiked(memberId, '$followingId'), // MEN unga like bosganmanmi? → meLiked
+							// MEN uni kuzatyapmanmi? → meFollowed
+							lookupAuthMemberFollowed({ followerId: memberId, followingId: '$followingId' }),
 							lookupFollowingData, // followingId bo'yicha o'sha odamning profilini ulaymiz
 							{ $unwind: '$followingData' }, // massiv → obyekt
 						],
@@ -108,8 +115,10 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							// meLiked
-							// meFollowed
+							// ro'yxatdagi odam = obunachi → endi uning id'si followerId maydonida
+							lookupAuthMemberLiked(memberId, '$followerId'), // MEN unga like bosganmanmi? → meLiked
+							// MEN ham uni kuzatyapmanmi? → meFollowed (followingId'ga obunachining id'sini beramiz)
+							lookupAuthMemberFollowed({ followerId: memberId, followingId: '$followerId' }),
 							lookupFollowerData, // followerId bo'yicha obunachining profilini ulaymiz
 							{ $unwind: '$followerData' },
 						],

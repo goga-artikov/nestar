@@ -12,7 +12,7 @@ import { Direction, Message } from '../../libs/enums/common.enum';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum';
 import { ViewGroup } from '../../libs/enums/view.enum';
 import { StatisticModifier, T } from '../../libs/types/common';
-import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
+import { lookupAuthMemberLiked, lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
 import { MemberService } from '../member/member.service';
 import { ViewService } from '../view/view.service';
 import { LikeService } from '../like/like.service';
@@ -124,7 +124,7 @@ export class BoardArticleService {
 						list: [
 							{ $skip: (input.page - 1) * input.limit }, // oldingi sahifalarni tashlab ketish
 							{ $limit: input.limit }, // shu sahifadagi miqdor
-							// meLiked — keyingi darslarda
+							lookupAuthMemberLiked(memberId), // MEN shu maqolaga like bosganmanmi? → meLiked
 							lookupMember, // muallifni ulash → memberData: [ {...} ]
 							{ $unwind: '$memberData' }, // massivni obyektga: [ {...} ] → {...}
 						],

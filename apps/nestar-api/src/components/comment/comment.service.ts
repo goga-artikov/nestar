@@ -77,7 +77,7 @@ export class CommentService {
 						list: [
 							{ $skip: (input.page - 1) * input.limit }, // oldingi sahifalarni tashlab ketish
 							{ $limit: input.limit }, // shu sahifadagi miqdor
-							// meLiked — keyingi darslarda
+							// meLiked bu yerda kerak emas: commentga like bosilmaydi (LikeGroup'da COMMENT yo'q)
 							lookupMember, // comment muallifini ulash → memberData: [ {...} ]
 							{ $unwind: '$memberData' }, // massiv → obyekt
 						],

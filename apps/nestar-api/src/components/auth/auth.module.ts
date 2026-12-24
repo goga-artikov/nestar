@@ -6,9 +6,13 @@ import { JwtModule } from '@nestjs/jwt';
 @Module({
 	imports: [
 		HttpModule,
-		JwtModule.register({
-			secret: `${process.env.SECRET_TOKEN}`,
-			signOptions: { expiresIn: '30d' },
+		// registerAsync + useFactory: secret modul ishga tushayotganda (.env o'qilgandan KEYIN) olinadi.
+		// Oddiy register() fayl import qilinishi bilan ishlaydi — u paytda .env hali o'qilmagan, secret "undefined" bo'lib qolardi
+		JwtModule.registerAsync({
+			useFactory: () => ({
+				secret: process.env.SECRET_TOKEN,
+				signOptions: { expiresIn: '30d' },
+			}),
 		}),
 	],
 	providers: [AuthService],
